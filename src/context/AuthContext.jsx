@@ -4,11 +4,6 @@ import { normalizeUsername } from '../utils/username';
 
 const AuthContext = createContext(null);
 
-const ADMIN_EMAILS = (import.meta.env.VITE_ADMIN_EMAILS || 'erdinoral31@gmail.com')
-  .split(',')
-  .map((email) => email.trim().toLowerCase())
-  .filter(Boolean);
-
 function isProfileFlagEnabled(value) {
   return value === true || value === 'true' || value === 1 || value === 't';
 }
@@ -40,10 +35,6 @@ function resolveNeedsBlogSetup(user, profile) {
   if (!user || !profile) return false;
   if (resolveCanManageBlogDb(profile)) return false;
   return resolveIsAdmin(user, profile) || resolveIsEditor(profile);
-}
-
-export function isAdminEmail(email) {
-  return Boolean(email && ADMIN_EMAILS.includes(String(email).trim().toLowerCase()));
 }
 
 export function AuthProvider({ children }) {
