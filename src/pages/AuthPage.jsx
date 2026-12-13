@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import PageShell from '../components/PageShell';
-import { useAuth, isAdminEmail } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 import { isUsernameAvailable } from '../lib/supabase';
 import { normalizeUsername, validateUsername } from '../utils/username';
 import { usePageSeo } from '../utils/seo.js';
@@ -97,7 +97,7 @@ const AuthPage = ({ mode = 'register' }) => {
           );
           return;
         }
-        navigate(location.state?.from || (isAdminEmail(email) ? '/panel' : '/profil'), { replace: true });
+        navigate(location.state?.from || '/profil', { replace: true });
         return;
       }
 
