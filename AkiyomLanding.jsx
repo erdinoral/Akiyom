@@ -10,6 +10,8 @@ import PriceVatNote from './src/components/PriceVatNote.jsx';
 import { formatStudioStartPrice } from './src/utils/pricing.js';
 import projects from './src/data/projects.js';
 import ProjectCard from './src/components/ProjectCard.jsx';
+import ScrollWorldHero from './src/components/ScrollWorldHero.jsx';
+import scrollWorldHero from './src/data/scrollWorldHero.js';
 import './AkiyomLanding.css';
 
 const WHATSAPP_HREF = 'https://wa.me/90XXXXXXXXXX';
@@ -274,6 +276,10 @@ const AkiyomLanding = () => {
       />
 
       {/* Hero Section */}
+      <ScrollWorldHero
+        config={scrollWorldHero}
+        onPrimaryCta={() => setIsProjectFormOpen(true)}
+        fallback={
       <motion.section 
         className="hero"
         style={{ 
@@ -317,6 +323,8 @@ const AkiyomLanding = () => {
           </motion.button>
         </motion.div>
       </motion.section>
+        }
+      />
 
       {/* Vision Section */}
       <VisionSection />

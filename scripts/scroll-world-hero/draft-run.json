@@ -1,0 +1,102 @@
+{
+  "profile": "draft",
+  "studio_batch_id": "b7426158",
+  "keyframe_dir": "D:/pinokio/api/minimax-h3-studio.git/app/input (akiyom_sw_<id>.png)",
+  "clips": {
+    "dive-0": {
+      "job_id": "b7af8bb2-eb05-4ee9-8b0e-f424601f1427",
+      "seed": 7770,
+      "width": 1056,
+      "height": 608,
+      "steps": 18,
+      "duration": 5,
+      "sampler": "res_multistep",
+      "first_frame": "akiyom_sw_k0-studio-wide.png",
+      "last_frame": "akiyom_sw_k1-studio-close.png",
+      "spectrum": {
+        "enabled": true,
+        "video_blend_weight": 0.5,
+        "audio_blend_weight": 0.0,
+        "offline_smoothing_replay": true
+      },
+      "render_seconds": 459,
+      "studio_clip": "D:\\pinokio\\api\\minimax-h3-studio.git\\studio\\data\\clips\\b7af8bb2-eb05-4ee9-8b0e-f424601f1427.mp4"
+    },
+    "conn-0": {
+      "job_id": "d381816a-87fd-4e7d-8e2d-1c1ba494e569",
+      "seed": 7771,
+      "width": 1056,
+      "height": 608,
+      "steps": 18,
+      "duration": 5,
+      "sampler": "res_multistep",
+      "first_frame": "akiyom_sw_k1-studio-close.png",
+      "last_frame": "akiyom_sw_k2-apps-wide.png",
+      "spectrum": {
+        "enabled": true,
+        "video_blend_weight": 0.5,
+        "audio_blend_weight": 0.0,
+        "offline_smoothing_replay": true
+      },
+      "render_seconds": 456,
+      "studio_clip": "D:\\pinokio\\api\\minimax-h3-studio.git\\studio\\data\\clips\\d381816a-87fd-4e7d-8e2d-1c1ba494e569.mp4"
+    },
+    "dive-1": {
+      "job_id": "a6049a68-22fd-4e9c-87ca-67b10090a953",
+      "seed": 7772,
+      "width": 1056,
+      "height": 608,
+      "steps": 18,
+      "duration": 5,
+      "sampler": "res_multistep",
+      "first_frame": "akiyom_sw_k2-apps-wide.png",
+      "last_frame": "akiyom_sw_k3-apps-close.png",
+      "spectrum": {
+        "enabled": true,
+        "video_blend_weight": 0.5,
+        "audio_blend_weight": 0.0,
+        "offline_smoothing_replay": true
+      },
+      "render_seconds": 455,
+      "studio_clip": "D:\\pinokio\\api\\minimax-h3-studio.git\\studio\\data\\clips\\a6049a68-22fd-4e9c-87ca-67b10090a953.mp4"
+    },
+    "conn-1": {
+      "job_id": "8586468c-e3c8-4ddb-9f6e-2d0afc683f79",
+      "seed": 7773,
+      "width": 1056,
+      "height": 608,
+      "steps": 18,
+      "duration": 5,
+      "sampler": "res_multistep",
+      "first_frame": "akiyom_sw_k3-apps-close.png",
+      "last_frame": "akiyom_sw_k4-ai-wide.png",
+      "spectrum": {
+        "enabled": true,
+        "video_blend_weight": 0.5,
+        "audio_blend_weight": 0.0,
+        "offline_smoothing_replay": true
+      },
+      "render_seconds": 455,
+      "studio_clip": "D:\\pinokio\\api\\minimax-h3-studio.git\\studio\\data\\clips\\8586468c-e3c8-4ddb-9f6e-2d0afc683f79.mp4"
+    },
+    "dive-2": {
+      "job_id": "ee18e38a-4732-4e7b-bb5a-a03f5c04fe28",
+      "seed": 7774,
+      "width": 1056,
+      "height": 608,
+      "steps": 18,
+      "duration": 5,
+      "sampler": "res_multistep",
+      "first_frame": "akiyom_sw_k4-ai-wide.png",
+      "last_frame": "akiyom_sw_k5-ai-close.png",
+      "spectrum": {
+        "enabled": true,
+        "video_blend_weight": 0.5,
+        "audio_blend_weight": 0.0,
+        "offline_smoothing_replay": true
+      },
+      "render_seconds": 454,
+      "studio_clip": "D:\\pinokio\\api\\minimax-h3-studio.git\\studio\\data\\clips\\ee18e38a-4732-4e7b-bb5a-a03f5c04fe28.mp4"
+    }
+  }
+}

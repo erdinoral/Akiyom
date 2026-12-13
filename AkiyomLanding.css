@@ -30,6 +30,13 @@ body {
   overflow: hidden;
 }
 
+/* overflow:hidden creates a scroll container and breaks position:sticky */
+@supports (overflow: clip) {
+  .akiyom-landing {
+    overflow: clip;
+  }
+}
+
 /* Base Layer - Pure Black Background */
 .background-base-layer {
   position: fixed;

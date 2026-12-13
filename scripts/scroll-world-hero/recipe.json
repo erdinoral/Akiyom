@@ -1,0 +1,102 @@
+{
+  "about": "Akiyom ana sayfa scroll-world hero zinciri. Keyframe'ler Qwen-Image (yerel ComfyUI), klipler MiniMax H3 Studio storyboard (FL2VA: ilk kare = keyframe[i], son kare = keyframe[i+1]).",
+  "style": "Premium dark isometric 3D miniature diorama floating in a pure black void, soft volumetric lighting, violet and cyan neon accents, glossy glass and brushed dark metal materials, cinematic, ultra detailed, gentle tilt-shift depth of field. No text, no letters, no numbers, no logos, no people.",
+  "negative": "text, letters, words, numbers, watermark, logo, signature, people, person, hands, blurry, low quality, jpeg artifacts, bright white background, cluttered",
+  "keyframes": [
+    {
+      "id": "k0-studio-wide",
+      "kind": "t2i",
+      "seed": 1001,
+      "prompt": "A floating isometric island diorama of a futuristic web design studio: a minimalist dark workspace with a large curved monitor showing an abstract website layout made of glowing violet and cyan rectangles, translucent glass interface panels floating above the desk, a small potted plant, soft violet ambient glow. Wide establishing shot, the island centered with lots of black empty space around it."
+    },
+    {
+      "id": "k1-studio-close",
+      "kind": "edit",
+      "source": "k0-studio-wide",
+      "seed": 1002,
+      "prompt": "Generate a new camera view of exactly this scene: a dramatic close-up from much nearer, the camera has flown toward the large curved monitor so its glowing abstract website layout panels fill most of the frame, floating glass panels in the foreground slightly out of focus. Keep the same materials, colors, lighting and black void."
+    },
+    {
+      "id": "k2-apps-wide",
+      "kind": "t2i",
+      "seed": 1003,
+      "prompt": "A floating isometric island diorama of a desktop software workshop: a sleek dark retail point-of-sale counter with a touchscreen terminal, a compact PC tower with cyan RGB light, floating application windows showing abstract glowing bar charts and dashboard tiles, a tiny receipt printer, tidy cables. Wide establishing shot, the island centered with lots of black empty space around it."
+    },
+    {
+      "id": "k3-apps-close",
+      "kind": "edit",
+      "source": "k2-apps-wide",
+      "seed": 1004,
+      "prompt": "Generate a new camera view of exactly this scene: a dramatic close-up from much nearer, the camera has flown toward the floating dashboard window so its abstract glowing bar charts and tiles fill most of the frame, the touchscreen terminal softly out of focus behind. Keep the same materials, colors, lighting and black void."
+    },
+    {
+      "id": "k4-ai-wide",
+      "kind": "t2i",
+      "seed": 1005,
+      "prompt": "A floating isometric island diorama of a local AI video and music studio: a powerful glowing graphics card inside an open dark PC case at the center, a tiny cinema camera on a tripod, a pair of studio monitor speakers, glowing audio waveform ribbons and translucent film frames swirling above the graphics card. Wide establishing shot, the island centered with lots of black empty space around it."
+    },
+    {
+      "id": "k5-ai-close",
+      "kind": "edit",
+      "source": "k4-ai-wide",
+      "seed": 1006,
+      "prompt": "Generate a new camera view of exactly this scene: a dramatic close-up from much nearer, the camera has flown toward the glowing core of the graphics card, bright violet and cyan light streams and waveform ribbons fill the right side of the frame while the left side fades into deep darkness. Keep the same materials, colors, lighting and black void."
+    }
+  ],
+  "clips": [
+    {
+      "id": "dive-0",
+      "first": "k0-studio-wide",
+      "last": "k1-studio-close",
+      "prompt": "[Shot 1] One continuous camera move, no cuts: the camera glides smoothly from the wide view of the floating web design studio island toward the large curved monitor until its glowing layout panels fill the frame. Floating glass panels drift gently, soft violet light. No people, no text. Quiet ambient electronic hum."
+    },
+    {
+      "id": "conn-0",
+      "first": "k1-studio-close",
+      "last": "k2-apps-wide",
+      "prompt": "[Shot 1] One continuous camera move, no cuts: the camera pulls up and away from the glowing monitor, rises over the studio island, flies through the black void and smoothly arrives at a wide view of a second floating island with a point-of-sale counter and floating dashboard windows. No people, no text. Soft whoosh, ambient hum."
+    },
+    {
+      "id": "dive-1",
+      "first": "k2-apps-wide",
+      "last": "k3-apps-close",
+      "prompt": "[Shot 1] One continuous camera move, no cuts: the camera glides smoothly from the wide view of the software workshop island toward the floating dashboard window until its glowing bar charts fill the frame. Charts gently animate, cyan light pulses. No people, no text. Quiet ambient electronic hum."
+    },
+    {
+      "id": "conn-1",
+      "first": "k3-apps-close",
+      "last": "k4-ai-wide",
+      "prompt": "[Shot 1] One continuous camera move, no cuts: the camera pulls up and away from the dashboard window, rises over the workshop island, flies through the black void and smoothly arrives at a wide view of a third floating island with a glowing graphics card, a tiny cinema camera and swirling waveform ribbons. No people, no text. Soft whoosh, ambient hum."
+    },
+    {
+      "id": "dive-2",
+      "first": "k4-ai-wide",
+      "last": "k5-ai-close",
+      "prompt": "[Shot 1] One continuous camera move, no cuts: the camera glides smoothly from the wide view of the AI studio island toward the glowing core of the graphics card while waveform ribbons and film frames swirl around it, ending on bright violet and cyan light streams. No people, no text. Rising ambient synth tone."
+    }
+  ],
+  "qwen": {
+    "steps": 30,
+    "aspect": "16:9",
+    "size": [1664, 928]
+  },
+  "draft": {
+    "quality": "608",
+    "steps": 18,
+    "duration": 5,
+    "seed": 7770,
+    "sampler": "res_multistep",
+    "scheduler": "simple",
+    "spectrum": { "enabled": true, "blend_weight": 0.5 },
+    "silent_audio": true,
+    "lora": null
+  },
+  "final_suggestion": {
+    "quality": "1088",
+    "steps": 20,
+    "duration": 5,
+    "seed": 7770,
+    "spectrum": { "enabled": false },
+    "note": "Aynı keyframe PNG'leri ve aynı seed ile yeniden üret; sadece quality/steps/spectrum değişir. Mobil için ayrıca 9:16 zincir düşünülebilir."
+  }
+}
