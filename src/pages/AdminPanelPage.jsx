@@ -86,7 +86,7 @@ const AdminPanelPage = () => {
 
     const [leadsRes, membersRes, marketingRes, feedbackRes, aiInquiriesRes, blogRes] = await Promise.all([
       supabase.from('project_leads').select('*').order('created_at', { ascending: false }),
-      supabase.from('profiles').select('id, email, username, is_admin, is_editor, updated_at').order('updated_at', { ascending: false }),
+      supabase.rpc('get_visible_private_profiles').select('id, email, username, is_admin, is_editor, updated_at').order('updated_at', { ascending: false }),
       supabase.from('marketing_metrics').select('*').order('recorded_date', { ascending: false }),
       supabase.from('app_feedback').select('*').order('created_at', { ascending: false }),
       supabase.from('akiyom_ai_inquiries').select('*').order('created_at', { ascending: false }),

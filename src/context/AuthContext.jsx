@@ -16,8 +16,7 @@ function isProfileFlagEnabled(value) {
 function resolveIsAdmin(user, profile) {
   if (isProfileFlagEnabled(profile?.is_admin)) return true;
   if (profile?.role === 'admin') return true;
-  const email = user?.email?.toLowerCase();
-  return Boolean(email && ADMIN_EMAILS.includes(email));
+  return false;
 }
 
 function resolveIsEditor(profile) {

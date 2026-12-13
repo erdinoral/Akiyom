@@ -34,7 +34,7 @@ export async function fetchProfile(userId) {
   if (!supabase || !userId) return null;
 
   for (const select of PROFILE_SELECTS) {
-    const { data, error } = await supabase.from('profiles').select(select).eq('id', userId).maybeSingle();
+    const { data, error } = await supabase.rpc('get_visible_private_profiles').select(select).eq('id', userId).maybeSingle();
 
     if (!error && data) {
       return {

@@ -1,8 +1,5 @@
+import { createHmac } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
-
-const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000;
-const RATE_LIMIT_MAX = 3;
-const rateLimitMap = new Map();
 
 const PROJECT_TYPE_LABELS = {
   app: 'Uygulama',
@@ -29,28 +26,10 @@ function getSupabaseAdmin() {
 }
 
 function getClientIp(req) {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (forwarded) {
-    return String(forwarded).split(',')[0].trim();
-  }
-  return req.headers['x-real-ip'] || req.socket?.remoteAddress || 'unknown';
-}
-
-function isRateLimited(ip) {
-  const now = Date.now();
-  let entry = rateLimitMap.get(ip);
-
-  if (!entry || now >= entry.resetTime) {
-    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-
-  if (entry.count >= RATE_LIMIT_MAX) {
-    return true;
-  }
-
-  entry.count += 1;
-  return false;
+  // Vercel overwrites this trusted header; do not trust client x-forwarded-for.
+  return process.env.VERCEL
+    ? String(req.headers['x-vercel-forwarded-for'] || 'unknown').split(',')[0].trim()
+    : req.socket?.remoteAddress || 'unknown';
 }
 
 function sanitizeText(value, maxLength) {
@@ -86,19 +65,12 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { projectType, fullName, companyName, email, projectDescription, website } = req.body;
+    const { projectType, fullName, companyName, email, projectDescription, website } = req.body || {};
 
     if (website && String(website).trim()) {
       return res.status(200).json({
         success: true,
         message: 'Talebiniz alÄ±ndÄ±.',
-      });
-    }
-
-    const clientIp = getClientIp(req);
-    if (isRateLimited(clientIp)) {
-      return res.status(429).json({
-        error: 'Ã‡ok fazla istek gÃ¶nderildi. LÃ¼tfen birkaÃ§ dakika bekleyin.',
       });
     }
 
@@ -116,7 +88,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'GeÃ§erli bir e-posta adresi girin' });
     }
 
-    if (!PROJECT_TYPE_LABELS[cleanProjectType]) {
+    if (!Object.hasOwn(PROJECT_TYPE_LABELS, cleanProjectType)) {
       return res.status(400).json({ error: 'GeÃ§ersiz proje tipi' });
     }
 
@@ -124,6 +96,15 @@ export default async function handler(req, res) {
     if (!supabase) {
       console.error('Supabase admin yapÄ±landÄ±rmasÄ± eksik');
       return res.status(500).json({ error: 'Sunucu yapÄ±landÄ±rmasÄ± eksik' });
+    }
+
+    const keyHash = createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY)
+      .update(getClientIp(req)).digest('hex');
+    const { data: allowed, error: limitError } = await supabase.rpc('consume_project_request_limit', { p_key_hash: keyHash });
+    if (limitError) return res.status(503).json({ error: 'Talep þu anda alýnamýyor. Lütfen tekrar deneyin.' });
+    if (!allowed) {
+      res.setHeader('Retry-After', '300');
+      return res.status(429).json({ error: 'Çok fazla istek gönderildi. Lütfen birkaç dakika bekleyin.' });
     }
 
     const userId = await getUserIdFromAuthHeader(req, supabase);
