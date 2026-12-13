@@ -60,7 +60,7 @@
       "id": "dive-1",
       "first": "k2-apps-wide",
       "last": "k3-apps-close",
-      "prompt": "[Shot 1] One continuous camera move, no cuts: the camera glides smoothly from the wide view of the software workshop island toward the floating dashboard window until its glowing bar charts fill the frame. Charts gently animate, cyan light pulses. No people, no text. Quiet ambient electronic hum."
+      "prompt": "integrated_multimodal_description: [Shot 1] A single continuous five-second shot of the same dark isometric software-workshop diorama, with fixed violet and cyan lighting and unchanged monitor, counter, printer and island geometry.\nViewpoint: elevated front three-quarter view from the same side as both supplied endpoint images, with a fixed normal lens and constant orientation.\nScreen position: retain the counter toward the left foreground and dashboard panels across the upper middle and right, matching the supplied ending image.\nSeconds: 0.00-1.00: begin exactly at the supplied wide island image and start a gentle forward dolly. 1.00-2.00: continue the same straight approach toward the counter while the panels remain fixed in the scene. 2.00-3.00: approach the supplied final medium-close composition, retaining the counter, terminal, printer and screens together. 3.00-4.00: steadily decelerate into that exact final composition without passing it. 4.00-5.00: settle into a stable final composition with only subtle cyan illumination; the camera stays at the reached distance.\nCamera reaction: one modest forward dolly only. Distance decreases monotonically then settles; constant lens, camera height and viewing direction. Keep scene geometry rigid and the panels spatially attached to the workshop.\nEnd frame: precisely the supplied final image, with the counter and printer still visible and the dashboard screens behind them. The endpoint is the closest camera position in the entire clip. No overshoot, backward move, orbit, sudden zoom, cut, dissolve or screen morph.\noverall_soundscape: Silent visual only.\nnon_diegetic_music: N/A"
     },
     {
       "id": "conn-1",
@@ -78,7 +78,10 @@
   "qwen": {
     "steps": 30,
     "aspect": "16:9",
-    "size": [1664, 928]
+    "size": [
+      1664,
+      928
+    ]
   },
   "draft": {
     "quality": "608",
@@ -87,7 +90,10 @@
     "seed": 7770,
     "sampler": "res_multistep",
     "scheduler": "simple",
-    "spectrum": { "enabled": true, "blend_weight": 0.5 },
+    "spectrum": {
+      "enabled": true,
+      "blend_weight": 0.5
+    },
     "silent_audio": true,
     "lora": null
   },
@@ -96,7 +102,9 @@
     "steps": 20,
     "duration": 5,
     "seed": 7770,
-    "spectrum": { "enabled": false },
+    "spectrum": {
+      "enabled": false
+    },
     "note": "Aynı keyframe PNG'leri ve aynı seed ile yeniden üret; sadece quality/steps/spectrum değişir. Mobil için ayrıca 9:16 zincir düşünülebilir."
   }
 }
